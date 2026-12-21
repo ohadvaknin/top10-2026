@@ -71,12 +71,12 @@
   .fn { font-family: var(--display); font-weight: var(--dw); font-size: 3.8cqw; line-height: 1.2; color: var(--accent); text-align: left; }
 
   /* 5–2 grid */
-  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4cqw 4cqw; }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4cqw 4cqw; }
   .card .row { display: flex; gap: 2.5cqw; align-items: flex-start; margin-top: 2.5cqw; }
   .card .n { font-size: 9cqw; color: var(--accent); }
   .card .row > div { min-width: 0; }
   .card .art { width: 100%; }
-  .card .t { font-size: 4.4cqw; text-wrap: balance; }
+  .card .t { font-size: 4.4cqw; text-wrap: balance; overflow-wrap: anywhere; }
 
   /* #1 */
   .first .in:has(.art) { margin-top: auto; }
