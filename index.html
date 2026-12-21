@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="he" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>הטופ 10 שלי — סטוריז</title>
+<link href="https://fonts.googleapis.com/css2?family=Suez+One&family=Assistant:wght@400;600;700&family=Secular+One&family=Rubik:wght@400;500;700;900&family=Karantina:wght@700&family=Heebo:wght@400;500;700&family=Fredoka:wght@500;700&family=Varela+Round&family=Bellefair&family=IBM+Plex+Sans+Hebrew:wght@400;500;700&family=Playpen+Sans+Hebrew:wght@500;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #222; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+    font-family: system-ui, sans-serif; user-select: none;
+  }
+  .picker { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; max-width: 900px; }
+  .picker button {
+    border: 2px solid transparent; border-radius: 999px; padding: 6px 12px 6px 8px; cursor: pointer;
+    font: 500 13px system-ui, sans-serif; display: flex; align-items: center; gap: 6px; background: #333; color: #eee;
+  }
+  .picker button.on { border-color: #fff; }
+  body:not(.edit) .picker { display: none; }
+  @media (max-width: 600px) { body:not(.edit) .phone { height: 100dvh; width: 100vw; aspect-ratio: auto; border-radius: 0; } }
+  .picker i { width: 22px; height: 22px; border-radius: 50%; display: inline-block; }
+
+  .phone {
+    position: relative; height: min(86vh, 1920px); aspect-ratio: 9 / 16;
+    border-radius: 16px; overflow: hidden; container-type: inline-size;
+    background: var(--bg); color: var(--ink); transition: background .3s, color .3s; font-family: var(--body);
+  }
+  .slide {
+    position: absolute; inset: 0; opacity: 0; pointer-events: none; transition: opacity .3s;
+    padding: 13cqw 7cqw 8cqw; display: flex; flex-direction: column;
+  }
+  .slide.active { opacity: 1; pointer-events: auto; }
+  .list, .four, .first { justify-content: center; }
+  .bars { position: absolute; top: 3cqw; left: 3cqw; right: 3cqw; display: flex; gap: 1cqw; z-index: 5; }
+  .bars i { flex: 1; height: .6cqw; border-radius: 1cqw; background: color-mix(in srgb, var(--ink) 25%, transparent); }
+  .bars i.done { background: var(--ink); }
+
+  .serif { font-family: var(--display); font-weight: var(--dw); line-height: 1; }
+  .head { font-size: 11cqw; margin: 1.5cqw 0 7cqw; }
+  .head { text-align: center; }
+  .rule { height: .5cqw; background: var(--ink); margin-bottom: 6cqw; }
+  bdi { unicode-bidi: isolate; text-align: left; }
+  .art { aspect-ratio: 1; background: var(--accent) center/cover; flex-shrink: 0; }
+  .t { display: block; font-size: 5cqw; font-weight: var(--dw); font-family: var(--display); line-height: 1.15; }
+  .a { display: block; font-size: 3.8cqw; margin-top: .8cqw; }
+  .g { display: block; font-size: 3.2cqw; margin-top: .8cqw; color: var(--accent); }
+
+  /* Cover */
+  .cover { justify-content: center; }
+  .cover h1 { font-size: 22cqw; }
+  .cover h1 em { font-style: normal; color: var(--accent); }
+  .cover p { font-size: 4.6cqw; margin-top: 6cqw; max-width: 70cqw; line-height: 1.4; }
+  .cover .year { position: absolute; bottom: 8cqw; inset-inline-start: 7cqw; font-size: 4cqw; font-weight: 700; }
+  .cover .hint { position: absolute; bottom: 8cqw; inset-inline-end: 7cqw; font-size: 3.6cqw; }
+
+  /* Rows (HMs, 10–6) */
+  .rows { list-style: none; display: grid; gap: 4.5cqw; }
+  .rows li { display: grid; grid-template-columns: 11cqw 20cqw 1fr; gap: 4cqw; align-items: center; }
+  .rows .n { font-size: 10cqw; text-align: center; color: var(--accent); }
+  .hm .rows li { grid-template-columns: 17cqw 1fr; }
+
+  /* 5–2 grid */
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7cqw 5cqw; }
+  .card .top { display: flex; align-items: baseline; gap: 2cqw; margin-bottom: 2cqw; }
+  .card .n { font-size: 9cqw; color: var(--accent); }
+  .card .art { width: 100%; }
+  .card .t { margin-top: 2.5cqw; font-size: 4.6cqw; }
+
+  /* #1 */
+  .first .art { width: 100%; margin-bottom: 6cqw; }
+  .first .row { display: flex; gap: 5cqw; align-items: flex-start; }
+  .first .n { font-size: 30cqw; color: var(--accent); margin-top: -3cqw; }
+  .first .t { font-size: 9cqw; }
+  .first .a { font-size: 5cqw; margin-top: 2cqw; }
+
+  /* Recap */
+  .recap ol { list-style: none; display: grid; gap: 2.6cqw; }
+  .recap li { display: grid; grid-template-columns: 7cqw 10cqw 1fr; gap: 3cqw; align-items: center; }
+  .recap .n { font-size: 6cqw; text-align: center; color: var(--accent); }
+  .recap .t { font-size: 4cqw; } .recap .a { font-size: 3.3cqw; margin: 0; }
+  .recap footer { margin-top: auto; font-size: 4cqw; font-weight: 500; }
+
+  .slide.active .in { animation: up .5s ease-out both; animation-delay: calc(var(--d, 0) * 70ms); }
+  @keyframes up { from { opacity: 0; transform: translateY(3cqw); } }
+
+  .nav { position: absolute; inset: 0; display: flex; z-index: 4; }
+  .nav div { flex: 1; cursor: pointer; }
+  .nav div:first-child { flex: .5; }
+</style>
+</head>
+<body>
+<div class="picker" id="picker"></div>
+<div class="picker" id="fonts"></div>
+<div class="phone" id="phone"></div>
+
+<script>
+// ✏️ ערכו כאן. cover = קישור לתמונת עטיפה (או נתיב לקובץ מקומי). genre אופציונלי.
+const DATA = {
+  year: 2026,
+  top: [ // מקום 1 ראשון ברשימה
+    { title: "Song One",   artist: "Artist A", genre: "Pop" },
+    { title: "Song Two",   artist: "Artist B", genre: "Indie" },
+    { title: "Song Three", artist: "Artist C", genre: "R&B" },
+    { title: "Song Four",  artist: "Artist D", genre: "Hip-Hop" },
+    { title: "Song Five",  artist: "Artist E", genre: "אינדי ישראלי" },
+    { title: "Song Six",   artist: "Artist F", genre: "Dance-Pop" },
+    { title: "Song Seven", artist: "Artist G", genre: "Hyperpop" },
+    { title: "Song Eight", artist: "Artist H", genre: "Rock" },
+    { title: "Song Nine",  artist: "Artist I", genre: "Pop" },
+    { title: "Song Ten",   artist: "Artist J", genre: "Electronic" },
+  ],
+  honorable: [
+    { title: "HM One",   artist: "Artist K" },
+    { title: "HM Two",   artist: "Artist L" },
+    { title: "HM Three", artist: "Artist M" },
+    { title: "HM Four",  artist: "Artist N" },
+    { title: "HM Five",  artist: "Artist O" },
+  ],
+};
+
+const PALETTES = {
+  "יער וורוד":      { bg: "#1F3D30", ink: "#F6E9D7", accent: "#F4A7BB" },
+  "לילך ושוקולד":   { bg: "#D6CCF2", ink: "#3A2418", accent: "#E0562F" },
+  "מנטה וחציל":     { bg: "#CFE8D6", ink: "#3B1F3D", accent: "#D9481F" },
+  "שזיף וחרדל":     { bg: "#3E1F47", ink: "#F3E3C7", accent: "#E9B03B" },
+  "אפרסק וטורקיז":  { bg: "#F8C9A8", ink: "#10454F", accent: "#D7263D" },
+};
+
+// display (headings, numbers, titles) / body. All cover both Hebrew and Latin.
+const FONTS = {
+  "Suez One + Assistant":            { display: "'Suez One'", dw: 400, body: "Assistant" },
+  "Secular One + Rubik":             { display: "'Secular One'", dw: 400, body: "Rubik" },
+  "Karantina + Heebo":               { display: "Karantina", dw: 700, body: "Heebo" },
+  "Fredoka + Varela Round":          { display: "Fredoka", dw: 700, body: "'Varela Round'" },
+  "Bellefair + IBM Plex":            { display: "Bellefair", dw: 400, body: "'IBM Plex Sans Hebrew'" },
+  "Rubik Black + Rubik":             { display: "Rubik", dw: 900, body: "Rubik" },
+  "Playpen + Assistant":             { display: "'Playpen Sans Hebrew'", dw: 800, body: "Assistant" },
+};
+
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const art = s => `<div class="art"${s.cover ? ` style="background-image:url('${esc(s.cover)}')"` : ""}></div>`;
+const meta = s => `<div><bdi dir="auto" class="t">${esc(s.title)}</bdi><bdi dir="auto" class="a">${esc(s.artist)}</bdi>${s.genre ? `<bdi dir="auto" class="g">${esc(s.genre)}</bdi>` : ""}</div>`;
+const T = DATA.top, rank = r => ({ ...T[r - 1], r });
+const header = title => `<h2 class="serif head in" style="--d:1">${title}</h2><div class="rule in" style="--d:1"></div>`;
+
+const slides = [
+  { cls: "cover", dir: "rtl", html: `
+    <h1 class="serif in">הטופ<br><em>10</em> שלי</h1>
+        <div class="year in" style="--d:3">${DATA.year}</div>
+    <div class="hint in" style="--d:3">להמשך →</div>` },
+
+  { cls: "hm", html: header("אזכורים מכובדים") + `
+    <ul class="rows">${DATA.honorable.map((s, i) => `<li class="in" style="--d:${i + 2}">${art(s)}${meta(s)}</li>`).join("")}</ul>` },
+
+  { cls: "list", html: `
+    <ul class="rows">${[10, 9, 8, 7, 6].map(rank).map((s, i) =>
+      `<li class="in" style="--d:${i + 2}"><span class="n serif">${s.r}</span>${art(s)}${meta(s)}</li>`).join("")}</ul>` },
+
+  { cls: "four", html: `
+    <div class="grid">${[5, 4, 3, 2].map(rank).map((s, i) =>
+      `<div class="card in" style="--d:${i + 2}"><div class="top"><span class="n serif">${s.r}</span></div>${art(s)}${meta(s)}</div>`).join("")}</div>` },
+
+  { cls: "first", html: `
+    <div class="in" style="--d:2">${art(T[0])}</div>
+    <div class="row in" style="--d:3"><span class="n serif">1</span>${meta(T[0])}</div>
+` },
+
+  { cls: "recap", html: header(`טופ 10 · ${DATA.year}`) + `
+    <ol>${T.map((s, i) => `<li class="in" style="--d:${i + 2}"><span class="n serif">${i + 1}</span>${art(s)}<div><bdi dir="auto" class="t">${esc(s.title)}</bdi><bdi dir="auto" class="a">${esc(s.artist)}</bdi></div></li>`).join("")}</ol>` },
+];
+
+const phone = document.getElementById("phone");
+phone.innerHTML = slides.map(s => `<section class="slide ${s.cls}"${s.dir ? ` dir="${s.dir}"` : ""}>${s.html}</section>`).join("")
+  + `<div class="bars">${slides.map(() => "<i></i>").join("")}</div><div class="nav"><div></div><div></div></div>`;
+
+// ?edit shows the pickers; friends see the saved defaults (first entry of each list)
+const EDIT = new URLSearchParams(location.search).has("edit");
+document.body.classList.toggle("edit", EDIT);
+const makePicker = (el, items, key, swatch, apply) => {
+  const set = name => {
+    apply(items[name]);
+    el.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.p === name));
+    if (EDIT) localStorage[key] = name;
+  };
+  el.innerHTML = Object.entries(items).map(([name, v]) => `<button data-p="${name}">${swatch(v)}${name}</button>`).join("");
+  el.onclick = e => e.target.closest("button") && set(e.target.closest("button").dataset.p);
+  set(EDIT && items[localStorage[key]] ? localStorage[key] : Object.keys(items)[0]);
+};
+makePicker(document.getElementById("picker"), PALETTES, "palette",
+  p => `<i style="background:linear-gradient(90deg, ${p.bg} 0 50%, ${p.accent} 50%)"></i>`,
+  p => { for (const k in p) phone.style.setProperty("--" + k, p[k]); });
+makePicker(document.getElementById("fonts"), FONTS, "font",
+  f => `<b style="font-family:${f.display};font-weight:${f.dw};font-size:16px">אב Ab</b>`,
+  f => { phone.style.setProperty("--display", f.display + ", sans-serif"); phone.style.setProperty("--dw", f.dw); phone.style.setProperty("--body", f.body + ", sans-serif"); });
+
+const els = phone.querySelectorAll(".slide"), bars = phone.querySelectorAll(".bars i");
+let cur = 0;
+const go = i => {
+  cur = Math.max(0, Math.min(els.length - 1, i));
+  els.forEach((el, k) => el.classList.toggle("active", k === cur));
+  bars.forEach((b, k) => b.classList.toggle("done", k <= cur));
+  location.hash = cur + 1;
+};
+const [back, fwd] = phone.querySelectorAll(".nav div");
+fwd.onclick = () => go(cur + 1); back.onclick = () => go(cur - 1);
+addEventListener("keydown", e => {
+  if (e.key === "ArrowRight" || e.key === " ") go(cur + 1);
+  if (e.key === "ArrowLeft") go(cur - 1);
+  if (e.key === "h") phone.querySelector(".bars").hidden ^= 1; // hide progress bars for clean screenshots
+});
+go((parseInt(location.hash.slice(1)) || 1) - 1);
+</script>
+</body>
+</html>
