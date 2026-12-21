@@ -76,18 +76,19 @@
   .card .n { font-size: 9cqw; color: var(--accent); }
   .card .row > div { min-width: 0; }
   .card .art { width: 100%; }
-  .card .t { font-size: 4.4cqw; }
+  .card .t { font-size: 4.4cqw; text-wrap: balance; }
 
   /* #1 */
-  .first .art { width: 100%; margin-bottom: 6cqw; }
-  .first .row { display: flex; gap: 5cqw; align-items: flex-start; }
-  .first .n { font-size: 30cqw; color: var(--accent); margin-top: -3cqw; }
+  .first .in:has(.art) { margin-top: auto; }
+  .first .art { width: 88%; margin: 0 auto 6cqw; }
+  .first .row { display: flex; gap: 5cqw; align-items: center; margin-bottom: auto; padding-inline-start: 6%; }
+  .first .n { font-size: 26cqw; color: var(--accent); }
   .first .t { font-size: 9cqw; }
   .first .a { font-size: 5cqw; margin-top: 2cqw; }
 
   /* Recap */
-  .recap ol { list-style: none; display: grid; gap: 2.6cqw; }
-  .recap li { display: grid; grid-template-columns: 7cqw 10cqw 1fr; gap: 3cqw; align-items: center; }
+  .recap ol { list-style: none; display: grid; gap: 2.8cqw; margin-block: auto; }
+  .recap li { display: grid; grid-template-columns: 7cqw 11cqw 1fr; gap: 3cqw; align-items: center; }
   .recap .n { font-size: 6cqw; text-align: center; color: var(--accent); }
   .recap .t { font-size: 4cqw; } .recap .a { font-size: 3.3cqw; margin: 0; }
   .recap footer { margin-top: auto; font-size: 4cqw; font-weight: 500; }
@@ -110,16 +111,16 @@
 const DATA = {
   year: 2026,
   top: [ // מקום 1 ראשון ברשימה
-    { title: "Song One",   artist: "Artist A", genre: "Pop" },
-    { title: "Song Two",   artist: "Artist B", genre: "Indie" },
-    { title: "Song Three", artist: "Artist C", genre: "R&B" },
-    { title: "Song Four",  artist: "Artist D", genre: "Hip-Hop" },
-    { title: "Song Five",  artist: "Artist E", genre: "אינדי ישראלי" },
-    { title: "Song Six",   artist: "Artist F", genre: "Dance-Pop" },
-    { title: "Song Seven", artist: "Artist G", genre: "Hyperpop" },
-    { title: "Song Eight", artist: "Artist H", genre: "Rock" },
-    { title: "Song Nine",  artist: "Artist I", genre: "Pop" },
-    { title: "Song Ten",   artist: "Artist J", genre: "Electronic" },
+    { title: "Melatonin",          artist: "Tinashe",                   cover: "art/01-melatonin.jpg" },
+    { title: "DANCE...",           artist: "Slayyyter",                 cover: "art/hm-yes-goddd.jpg" },
+    { title: "Jamie",              artist: "Remi Wolf",                 cover: "art/03-jamie.jpg" },
+    { title: "brand new chanel$",  artist: "Slayyyter",                 cover: "art/04-brand-new-chanel.jpg" },
+    { title: "תתתתתתתתתלמה",       artist: "TALMA, BĘÃTFÓØT",           cover: "art/hm-tik-tok.jpg" },
+    { title: "Do It",              artist: "underscores",               cover: "art/06-do-it.jpg" },
+    { title: "אולי זה נגמר",        artist: "Hila Ruach",                cover: "art/hm-amale.jpg" },
+    { title: "Bring Your Love",    artist: "Madonna, Sabrina Carpenter", cover: "art/08-bring-your-love.jpg" },
+    { title: "PRETTY4U",           artist: "Tiffany Day",               cover: "art/09-pretty4u.jpg" },
+    { title: "Different Religion", artist: "Miley Cyrus, Model/Actriz", cover: "art/10-different-religion.jpg" },
   ],
   honorable: [
     { title: "101",                                artist: "Kim Petras", cover: "art/hm-101.jpg" },
