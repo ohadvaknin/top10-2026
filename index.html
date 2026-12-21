@@ -17,8 +17,12 @@
     font: 500 13px system-ui, sans-serif; display: flex; align-items: center; gap: 6px; background: #333; color: #eee;
   }
   .picker button.on { border-color: #fff; }
-  body:not(.edit) .picker { display: none; }
-  @media (max-width: 600px) { body:not(.edit) .phone { height: 100dvh; width: 100vw; aspect-ratio: auto; border-radius: 0; } }
+  @media (max-width: 600px) {
+    body { justify-content: flex-start; gap: 6px; padding: 8px 0; min-height: 100dvh; }
+    .picker { flex-wrap: nowrap; overflow-x: auto; max-width: 100vw; padding: 0 8px; justify-content: flex-start; scrollbar-width: none; }
+    .picker button { flex-shrink: 0; }
+    .phone { height: auto; width: min(100vw - 16px, (100dvh - 110px) * 9 / 16); }
+  }
   .picker i { width: 22px; height: 22px; border-radius: 50%; display: inline-block; }
 
   .phone {
@@ -174,18 +178,15 @@ const phone = document.getElementById("phone");
 phone.innerHTML = slides.map(s => `<section class="slide ${s.cls}"${s.dir ? ` dir="${s.dir}"` : ""}>${s.html}</section>`).join("")
   + `<div class="bars">${slides.map(() => "<i></i>").join("")}</div><div class="nav"><div></div><div></div></div>`;
 
-// ?edit shows the pickers; friends see the saved defaults (first entry of each list)
-const EDIT = new URLSearchParams(location.search).has("edit");
-document.body.classList.toggle("edit", EDIT);
 const makePicker = (el, items, key, swatch, apply) => {
   const set = name => {
     apply(items[name]);
     el.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.p === name));
-    if (EDIT) localStorage[key] = name;
+    localStorage[key] = name;
   };
   el.innerHTML = Object.entries(items).map(([name, v]) => `<button data-p="${name}">${swatch(v)}${name}</button>`).join("");
   el.onclick = e => e.target.closest("button") && set(e.target.closest("button").dataset.p);
-  set(EDIT && items[localStorage[key]] ? localStorage[key] : Object.keys(items)[0]);
+  set(items[localStorage[key]] ? localStorage[key] : Object.keys(items)[0]);
 };
 makePicker(document.getElementById("picker"), PALETTES, "palette",
   p => `<i style="background:linear-gradient(90deg, ${p.bg} 0 50%, ${p.accent} 50%)"></i>`,
