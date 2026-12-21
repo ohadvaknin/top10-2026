@@ -35,7 +35,7 @@
     padding: 13cqw 7cqw 8cqw; display: flex; flex-direction: column;
   }
   .slide.active { opacity: 1; pointer-events: auto; }
-  .list, .four, .first { justify-content: center; }
+  .list .rows, .four .grid { margin-block: auto; }
   .bars { position: absolute; top: 3cqw; left: 3cqw; right: 3cqw; display: flex; gap: 1cqw; z-index: 5; }
   .bars i { flex: 1; height: .6cqw; border-radius: 1cqw; background: color-mix(in srgb, var(--ink) 25%, transparent); }
   .bars i.done { background: var(--ink); }
@@ -157,15 +157,15 @@ const slides = [
   { cls: "hm", html: header("אזכורים מכובדים") + `
     <ul class="rows">${DATA.honorable.map((s, i) => `<li class="in" style="--d:${i + 2}">${art(s)}${meta(s)}</li>`).join("")}</ul>` },
 
-  { cls: "list", html: `
+  { cls: "list", html: header("טופ 10 שירים") + `
     <ul class="rows">${[10, 9, 8, 7, 6].map(rank).map((s, i) =>
       `<li class="in" style="--d:${i + 2}"><span class="n serif">${s.r}</span>${art(s)}${meta(s)}</li>`).join("")}</ul>` },
 
-  { cls: "four", html: `
+  { cls: "four", html: header("טופ 10 שירים") + `
     <div class="grid">${[5, 4, 3, 2].map(rank).map((s, i) =>
       `<div class="card in" style="--d:${i + 2}"><div class="top"><span class="n serif">${s.r}</span></div>${art(s)}${meta(s)}</div>`).join("")}</div>` },
 
-  { cls: "first", html: `
+  { cls: "first", html: header("טופ 10 שירים") + `
     <div class="in" style="--d:2">${art(T[0])}</div>
     <div class="row in" style="--d:3"><span class="n serif">1</span>${meta(T[0])}</div>
 ` },
