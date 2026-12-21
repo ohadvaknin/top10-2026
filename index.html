@@ -62,7 +62,11 @@
   .rows { list-style: none; display: grid; gap: 4.5cqw; }
   .rows li { display: grid; grid-template-columns: 11cqw 20cqw 1fr; gap: 4cqw; align-items: center; }
   .rows .n { font-size: 10cqw; text-align: center; color: var(--accent); }
-  .hm .rows li { grid-template-columns: 17cqw 1fr; }
+  .hmgrid { display: grid; grid-template-columns: 16cqw 1fr 4cqw 22cqw; gap: 4.5cqw 3.5cqw; align-items: center; margin-block: auto; }
+  .hmgrid .art { width: 16cqw; }
+  .hmgrid .t { font-size: 4.6cqw; }
+  .brace { width: 4cqw; height: 100%; color: var(--accent); }
+  .fn { font-family: var(--display); font-weight: var(--dw); font-size: 3.8cqw; line-height: 1.2; color: var(--accent); text-align: left; }
 
   /* 5–2 grid */
   .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4cqw 4cqw; }
@@ -116,11 +120,17 @@ const DATA = {
     { title: "Song Ten",   artist: "Artist J", genre: "Electronic" },
   ],
   honorable: [
-    { title: "HM One",   artist: "Artist K" },
-    { title: "HM Two",   artist: "Artist L" },
-    { title: "HM Three", artist: "Artist M" },
-    { title: "HM Four",  artist: "Artist N" },
-    { title: "HM Five",  artist: "Artist O" },
+    { title: "101",                                artist: "Kim Petras" },
+    { title: "YES GODDD",                          artist: "Slayyyter" },
+    { title: "אמאלה",                              artist: "Hila Ruach" },
+    { title: "טיק טוק (ואו!)",                     artist: "TALMA, BĘÃTFÓØT" },
+    { title: "expectations (feat. Chappell Roan)", artist: "Olivia Rodrigo, Chappell Roan" },
+  ],
+  // } footnotes beside the honorable mentions: rows from..to (1-based, inclusive)
+  hmNotes: [
+    { from: 1, to: 1, text: "כמעט שם" },
+    { from: 2, to: 4, text: "נבחרו שירים יותר טובים מאותו אלבום" },
+    { from: 5, to: 5, text: "bi anthem" },
   ],
 };
 
@@ -156,7 +166,10 @@ const slides = [
     <div class="hint in" style="--d:3">להמשך →</div>` },
 
   { cls: "hm", html: header("אזכורים מכובדים") + `
-    <ul class="rows">${DATA.honorable.map((s, i) => `<li class="in" style="--d:${i + 2}">${art(s)}${meta(s)}</li>`).join("")}</ul>` },
+    <div class="hmgrid">${DATA.honorable.map((s, i) =>
+      `<div class="in" style="grid-area:${i + 1}/1;--d:${i + 2}">${art(s)}</div><div class="in" style="grid-area:${i + 1}/2;--d:${i + 2}">${meta(s)}</div>`).join("")
+    }${DATA.hmNotes.map(n =>
+      `<svg class="brace in" style="grid-area:${n.from}/3/${n.to + 1};--d:8" viewBox="0 0 10 100" preserveAspectRatio="none"><path d="M1 2 Q5 2 5 12 V40 Q5 50 9 50 Q5 50 5 60 V88 Q5 98 1 98" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg><div class="fn in" dir="auto" style="grid-area:${n.from}/4/${n.to + 1};--d:9">${esc(n.text)}</div>`).join("")}</div>` },
 
   { cls: "list", html: header("טופ 10 שירים") + `
     <ul class="rows">${[10, 9, 8, 7, 6].map(rank).map((s, i) =>
