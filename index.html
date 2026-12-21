@@ -18,10 +18,10 @@
   }
   .picker button.on { border-color: #fff; }
   @media (max-width: 600px) {
-    body { justify-content: flex-start; gap: 6px; padding: 8px 0; min-height: 100dvh; }
+    body { justify-content: flex-start; gap: 6px; padding: 0; min-height: 100dvh; }
     .picker { flex-wrap: nowrap; overflow-x: auto; max-width: 100vw; padding: 0 8px; justify-content: flex-start; scrollbar-width: none; }
     .picker button { flex-shrink: 0; }
-    .phone { height: auto; width: min(100vw - 16px, (100dvh - 110px) * 9 / 16); }
+    /* with pickers: .phone { height: auto; width: min(100vw - 16px, (100dvh - 110px) * 9 / 16); } */
   }
   .picker i { width: 22px; height: 22px; border-radius: 50%; display: inline-block; }
 
@@ -30,6 +30,7 @@
     border-radius: 16px; overflow: hidden; container-type: inline-size;
     background: var(--bg); color: var(--ink); transition: background .3s, color .3s; font-family: var(--body);
   }
+  @media (max-width: 600px) { .phone { width: 100vw; height: 100dvh; aspect-ratio: auto; border-radius: 0; } }
   .slide {
     position: absolute; inset: 0; opacity: 0; pointer-events: none;
     padding: 13cqw 7cqw 8cqw; display: flex; flex-direction: column;
@@ -103,8 +104,10 @@
 </style>
 </head>
 <body>
+<!-- pickers disabled; uncomment these and the makePicker calls in the script to bring them back
 <div class="picker" id="picker"></div>
 <div class="picker" id="fonts"></div>
+-->
 <div class="phone" id="phone"></div>
 
 <script>
@@ -204,12 +207,16 @@ const makePicker = (el, items, key, swatch, apply) => {
   el.onclick = e => e.target.closest("button") && set(e.target.closest("button").dataset.p);
   set(items[localStorage[key]] ? localStorage[key] : Object.keys(items)[0]);
 };
+const applyPalette = p => { for (const k in p) phone.style.setProperty("--" + k, p[k]); };
+const applyFont = f => { phone.style.setProperty("--display", f.display + ", sans-serif"); phone.style.setProperty("--dw", f.dw); phone.style.setProperty("--body", f.body + ", sans-serif"); };
+applyPalette(PALETTES["יער וורוד"]);
+applyFont(FONTS["Suez One + Assistant"]);
+/* pickers disabled
 makePicker(document.getElementById("picker"), PALETTES, "palette",
-  p => `<i style="background:linear-gradient(90deg, ${p.bg} 0 50%, ${p.accent} 50%)"></i>`,
-  p => { for (const k in p) phone.style.setProperty("--" + k, p[k]); });
+  p => `<i style="background:linear-gradient(90deg, ${p.bg} 0 50%, ${p.accent} 50%)"></i>`, applyPalette);
 makePicker(document.getElementById("fonts"), FONTS, "font",
-  f => `<b style="font-family:${f.display};font-weight:${f.dw};font-size:16px">אב Ab</b>`,
-  f => { phone.style.setProperty("--display", f.display + ", sans-serif"); phone.style.setProperty("--dw", f.dw); phone.style.setProperty("--body", f.body + ", sans-serif"); });
+  f => `<b style="font-family:${f.display};font-weight:${f.dw};font-size:16px">אב Ab</b>`, applyFont);
+*/
 
 const els = phone.querySelectorAll(".slide"), bars = phone.querySelectorAll(".bars i");
 let cur = 0;
