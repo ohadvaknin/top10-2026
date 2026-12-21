@@ -65,11 +65,12 @@
   .hm .rows li { grid-template-columns: 17cqw 1fr; }
 
   /* 5–2 grid */
-  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7cqw 5cqw; }
-  .card .top { display: flex; align-items: baseline; gap: 2cqw; margin-bottom: 2cqw; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4cqw 4cqw; }
+  .card .row { display: flex; gap: 2.5cqw; align-items: flex-start; margin-top: 2.5cqw; }
   .card .n { font-size: 9cqw; color: var(--accent); }
+  .card .row > div { min-width: 0; }
   .card .art { width: 100%; }
-  .card .t { margin-top: 2.5cqw; font-size: 4.6cqw; }
+  .card .t { font-size: 4.4cqw; }
 
   /* #1 */
   .first .art { width: 100%; margin-bottom: 6cqw; }
@@ -163,7 +164,7 @@ const slides = [
 
   { cls: "four", html: header("טופ 10 שירים") + `
     <div class="grid">${[5, 4, 3, 2].map(rank).map((s, i) =>
-      `<div class="card in" style="--d:${i + 2}"><div class="top"><span class="n serif">${s.r}</span></div>${art(s)}${meta(s)}</div>`).join("")}</div>` },
+      `<div class="card in" style="--d:${i + 2}">${art(s)}<div class="row"><span class="n serif">${s.r}</span>${meta(s)}</div></div>`).join("")}</div>` },
 
   { cls: "first", html: header("טופ 10 שירים") + `
     <div class="in" style="--d:2">${art(T[0])}</div>
