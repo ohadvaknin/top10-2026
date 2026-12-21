@@ -57,6 +57,9 @@
   .cover { text-align: center; }
   .cover h1 { font-size: 15cqw; line-height: 1.05; }
   .cover h1 em { display: block; font-style: normal; color: var(--accent); font-size: 25cqw; }
+  .outro h1 em { font-size: 19cqw; }
+  .outro .arrow { font-size: 12cqw; color: var(--accent); margin-top: 8cqw; }
+  .outro .sticker { height: 22cqw; } /* empty space for the Instagram link sticker */
   .cover h1 .rule { display: block; height: 0.6cqw; background: currentColor; margin: 5cqw 0 6cqw; }
   .cover p { font-size: 4.6cqw; margin-top: 6cqw; max-width: 70cqw; line-height: 1.4; }
   .cover .year { position: absolute; bottom: 8cqw; inset-inline-start: 7cqw; font-size: 4cqw; font-weight: 700; }
@@ -91,11 +94,6 @@
   .first .a { font-size: 5cqw; margin-top: 2cqw; }
 
   /* Recap */
-  .recap ol { list-style: none; display: grid; gap: 2.8cqw; margin-block: auto; }
-  .recap li { display: grid; grid-template-columns: 7cqw 11cqw 1fr; gap: 3cqw; align-items: center; }
-  .recap .n { font-size: 6cqw; text-align: center; color: var(--accent); }
-  .recap .t { font-size: 4cqw; } .recap .a { font-size: 3.3cqw; margin: 0; }
-  .recap footer { margin-top: auto; font-size: 4cqw; font-weight: 500; }
 
 
   .nav { position: absolute; inset: 0; display: flex; z-index: 4; }
@@ -189,8 +187,10 @@ const slides = [
     <div class="row in" style="--d:3"><span class="n serif">1</span>${meta(T[0])}</div>
 ` },
 
-  { cls: "recap", html: header(`טופ 10 · ${DATA.year}`) + `
-    <ol>${T.map((s, i) => `<li class="in" style="--d:${i + 2}"><span class="n serif">${i + 1}</span>${art(s)}<div><bdi dir="auto" class="t">${esc(s.title)}</bdi><bdi dir="auto" class="a">${esc(s.artist)}</bdi></div></li>`).join("")}</ol>` },
+  { cls: "cover outro", dir: "rtl", html: `
+    <h1 class="serif in"><em>פלייליסט</em><span class="rule"></span>בספוטיפיי</h1>
+    <div class="arrow">↓</div>
+    <div class="sticker"></div>` },
 ];
 
 const phone = document.getElementById("phone");
