@@ -53,7 +53,10 @@
   /* Cover */
   .cover { justify-content: center; }
   .cover h1 { font-size: 22cqw; }
-  .cover h1 em { font-style: normal; color: var(--accent); }
+  .cover { text-align: center; }
+  .cover h1 { font-size: 15cqw; line-height: 1.05; }
+  .cover h1 em { display: block; font-style: normal; color: var(--accent); font-size: 25cqw; }
+  .cover h1 .rule { display: block; height: 0.6cqw; background: currentColor; margin: 5cqw 0 6cqw; }
   .cover p { font-size: 4.6cqw; margin-top: 6cqw; max-width: 70cqw; line-height: 1.4; }
   .cover .year { position: absolute; bottom: 8cqw; inset-inline-start: 7cqw; font-size: 4cqw; font-weight: 700; }
   .cover .hint { position: absolute; bottom: 8cqw; inset-inline-end: 7cqw; font-size: 3.6cqw; }
@@ -164,9 +167,7 @@ const header = title => `<h2 class="serif head in" style="--d:1">${title}</h2><d
 
 const slides = [
   { cls: "cover", dir: "rtl", html: `
-    <h1 class="serif in">טופ <em>10</em><br>שירים<br>מהשנה</h1>
-        <div class="year in" style="--d:3">${DATA.year}</div>
-    <div class="hint in" style="--d:3">להמשך →</div>` },
+    <h1 class="serif in"><em>טופ 10</em><span class="rule"></span>שירים מהשנה</h1>` },
 
   { cls: "hm", html: header("אזכורים מכובדים") + `
     <div class="hmgrid">${DATA.honorable.map((s, i) =>
