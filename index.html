@@ -31,7 +31,7 @@
     background: var(--bg); color: var(--ink); transition: background .3s, color .3s; font-family: var(--body);
   }
   .slide {
-    position: absolute; inset: 0; opacity: 0; pointer-events: none; transition: opacity .3s;
+    position: absolute; inset: 0; opacity: 0; pointer-events: none;
     padding: 13cqw 7cqw 8cqw; display: flex; flex-direction: column;
   }
   .slide.active { opacity: 1; pointer-events: auto; }
@@ -96,11 +96,9 @@
   .recap .t { font-size: 4cqw; } .recap .a { font-size: 3.3cqw; margin: 0; }
   .recap footer { margin-top: auto; font-size: 4cqw; font-weight: 500; }
 
-  .slide.active .in { animation: up .5s ease-out both; animation-delay: calc(var(--d, 0) * 70ms); }
-  @keyframes up { from { opacity: 0; transform: translateY(3cqw); } }
 
   .nav { position: absolute; inset: 0; display: flex; z-index: 4; }
-  .nav div { flex: 1; cursor: pointer; }
+  .nav div { flex: 1; cursor: pointer; -webkit-tap-highlight-color: transparent; }
   .nav div:first-child { flex: .5; }
 </style>
 </head>
